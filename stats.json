@@ -1,12 +1,37 @@
 {
- "updated": "2026-12-10T05:55Z",
- "total": 2,
- "last28": 2,
+ "updated": "2026-12-10T08:04Z",
+ "total": 13,
+ "last28": 13,
  "countries": [
   {
    "code": "SA",
    "name": "Saudi Arabia",
-   "count": 2
+   "count": 8
+  },
+  {
+   "code": "AL",
+   "name": "Albania",
+   "count": 1
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "count": 1
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "count": 1
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "count": 1
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "count": 1
   }
  ]
 }
