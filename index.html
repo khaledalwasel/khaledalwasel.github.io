@@ -334,6 +334,15 @@ footer a{color:var(--gold)}
 @keyframes roleIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.roles li{animation:none;opacity:1;transform:none}}
 @media (max-width:860px){.roles{flex-direction:column;align-items:flex-start;gap:8px;margin-top:16px}.roles li{padding:5px 14px 5px 6px}.roles .ri{flex-basis:28px;width:28px;height:28px}.roles .ri svg{width:16px;height:16px}.roles .ri-d{font-size:18px}}
+.wa-fab{position:fixed;left:22px;bottom:24px;z-index:45;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(37,211,102,.4),0 4px 10px rgba(0,0,0,.18);transition:transform .2s}
+.wa-fab svg{width:32px;height:32px}
+.wa-fab:hover{transform:scale(1.07)}
+.wa-fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waRing 2.4s ease-out infinite;pointer-events:none}
+@keyframes waRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.wa-tip{position:absolute;left:68px;white-space:nowrap;background:#fff;color:var(--navy);font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);opacity:0;transform:translateX(-6px);transition:.2s;pointer-events:none}
+.wa-fab:hover .wa-tip,.wa-fab:focus-visible .wa-tip{opacity:1;transform:none}
+@media (max-width:860px){.wa-fab{left:16px;bottom:calc(96px + env(safe-area-inset-bottom));width:52px;height:52px}.wa-fab svg{width:28px;height:28px}.wa-tip{display:none}}
+@media (prefers-reduced-motion:reduce){.wa-fab::after{animation:none}}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -456,6 +465,7 @@ footer a{color:var(--gold)}
   </div>
 </footer>
 
+<a class="wa-fab" href="https://wa.me/966503139096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%20%D9%85%D9%86%20%D9%85%D8%AF%D9%88%D9%86%D8%A9%20%D8%AE%D8%A7%D9%84%D8%AF%20%D8%A7%D9%84%D9%88%D8%A7%D8%B5%D9%84" target="_blank" rel="noopener" aria-label="تواصل مع الأستاذ خالد عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.3.65 4.45 1.8 6.28L4 29l7.97-1.76a12.1 12.1 0 0 0 4.07.7C22.66 27.94 28 22.6 28 15.97 28 9.36 22.66 3 16.04 3Zm0 22.6c-1.3 0-2.56-.25-3.72-.73l-.27-.11-4.73 1.04 1.06-4.55-.18-.29a9.6 9.6 0 0 1-1.6-5.3c0-5.3 4.04-9.97 9.44-9.97 5.32 0 9.6 4.47 9.6 9.97 0 5.420-4.28 9.94-9.6 9.94Zm5.3-7.2c-.29-.15-1.72-.85-1.98-.95-.27-.1-.46-.15-.66.15-.19.29-.75.95-.92 1.14-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.33-1.43-.86-.77-1.44-1.710-1.61-2-.17-.3-.02-.45.13-.6.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.03-.51-.07-.15-.65-1.57-.9-2.15-.23-.56-.47-.49-.65-.5h-.56c-.2 0-.51.08-.78.37-.27.29-1.02 1-1.020 2.43s1.05 2.82 1.2 3.02c.14.2 2.06 3.14 5 4.4.7.3 1.24.48 1.67.62.7.22 1.34.19 1.84.12.56-.08 1.72-.7 1.97-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.34Z"/></svg><span class="wa-tip">تواصل معي</span></a>
 <nav class="bnav" aria-label="الأقسام">
   <a href="#books" data-s="books"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5A2.5 2.5 0 0 1 6.5 19H19"/></svg>كتب</a>
   <a href="#quotes" data-s="quotes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5c0 3-2 5-5 6"/><path d="M19 11h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5c0 3-2 5-5 6"/></svg>اقتباسات</a>
