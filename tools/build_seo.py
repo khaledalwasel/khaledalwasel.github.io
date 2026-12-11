@@ -25,7 +25,7 @@ head = f'''<!--SEO-->
 <meta name="twitter:site" content="@KhaledAlwasel">
 <meta name="twitter:image" content="{U}assets/og.jpg">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":[
- {"@type":"Person","@id":U+"#person","name":"خالد الواصل","alternateName":"أبو عبدالرحمن","jobTitle":"معلم لغة عربية","description":"معلم لغة عربية، مشرف نادي القرّاء في مدينته، محب للقراءة","nationality":"SA","url":U,"sameAs":["https://x.com/khaledalwasel"]},
+ {"@type":"Person","@id":U+"#person","name":"خالد بن عبدالرحمن بن سليمان الواصل","alternateName":["خالد الواصل","أبو عبدالرحمن"],"jobTitle":"معلم لغة عربية","description":"معلم لغة عربية، مشرف نادي القرّاء في مدينته، محب للقراءة","nationality":"SA","url":U,"sameAs":["https://x.com/khaledalwasel"]},
  {"@type":"Blog","@id":U+"#blog","name":"مدونة خالد الواصل","url":U,"inLanguage":"ar","description":DESC,"author":{"@id":U+"#person"},"image":U+"assets/og.jpg","dateCreated":"2026-12-10"}]}, ensure_ascii=False)}</script>
 <!--/SEO-->'''
 s = re.sub(r'<meta name="robots" content="noindex">\n?', "", s)
