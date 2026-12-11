@@ -361,20 +361,26 @@ footer a{color:var(--gold)}
 .wa-fab:hover .wa-tip,.wa-fab:focus-visible .wa-tip{opacity:1;transform:none}
 @media (max-width:860px){.wa-fab{left:16px;bottom:calc(96px + env(safe-area-inset-bottom));width:52px;height:52px}.wa-fab svg{width:28px;height:28px}.wa-tip{display:none}}
 @media (prefers-reduced-motion:reduce){.wa-fab::after{animation:none}}
-.hero h1 .nm{margin-inline-end:310px}
-@media (max-width:1100px){.hero h1 .nm{margin-inline-end:270px}}
-@media (max-width:860px){.hero h1 .nm{margin-inline-end:112px}}
-@media (max-width:600px){.hero h1 .nm{font-size:31px;line-height:1.45}}
-@media (max-width:380px){.hero h1 .nm{margin-inline-end:98px}}
+.hero h1 .nm{margin-inline-end:0}
+.hero h1{max-width:calc(100% - 310px)!important}
+@media (max-width:1100px){.hero h1{max-width:calc(100% - 270px)!important}}
+@media (max-width:860px){.hero h1{max-width:100%!important}}
+
+
 .hero h1 .nm{white-space:nowrap;text-wrap:nowrap}
 @media (max-width:860px){
-  .hero h1 .nm{margin-inline-end:0!important;font-size:31px}
-  .hero h1 .kunya{font-size:19px}
+  .hero h1 .nm{margin-inline-end:0!important}
   .ksa{position:static!important;width:auto!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:14px!important;text-align:right!important;margin:0 0 18px}
   .ksa-seal{width:64px!important;height:64px!important;flex:0 0 64px}
   .ksa-tx{gap:0}.ksa-tx::after{display:none!important}
   .ksa-est{align-items:flex-start;padding-inline-start:14px;border-inline-start:1px solid rgba(217,185,120,.28)}
 }
+.hero h1{width:fit-content;max-width:100%}
+.hero h1 .kunya{justify-content:center;gap:12px}
+.hero h1 .kunya::before{content:"";flex:0 0 clamp(28px,5vw,64px);height:2px;border-radius:2px;background:linear-gradient(to right,var(--gold),transparent)}
+.hero h1 .kunya::after{flex-basis:clamp(28px,5vw,64px)!important}
+.hero h1 .nm{font-size:clamp(28px,4vw,46px)}
+@media (max-width:860px){.hero h1 .nm{font-size:26px}.hero h1 .kunya{font-size:18px}}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -1360,12 +1366,13 @@ async function makeCard(k,o,txt){
   });
 })();
 
-/* الاسم الكامل في سطر واحد: يصغر الخط تلقائياً ليتسع للمساحة المتاحة */
+/* الاسم الكامل في سطر واحد: يصغر الخط تلقائياً ليتسع للمساحة المتاحة، والكنية في المنتصف تحته */
 (function(){
-  const nm = document.querySelector('.hero h1 .nm'); if(!nm) return;
-  const fit = () => { nm.style.fontSize = ''; const base = parseFloat(getComputedStyle(nm).fontSize);
-    const avail = nm.clientWidth, need = nm.scrollWidth;
-    if(need > avail && avail > 0) nm.style.fontSize = Math.max(16, Math.floor(base * avail / need * 0.98)) + 'px'; };
+  const nm = document.querySelector('.hero h1 .nm'); if(!nm) return; const h1 = nm.parentElement;
+  const fit = () => { nm.style.fontSize = ''; const cs = getComputedStyle(nm), base = parseFloat(cs.fontSize);
+    const pcs = getComputedStyle(h1.parentElement); const avail = h1.parentElement.clientWidth - (parseFloat(pcs.paddingLeft) || 0) - (parseFloat(pcs.paddingRight) || 0) - (innerWidth > 1100 ? 310 : innerWidth > 860 ? 270 : 0);
+    const need = nm.scrollWidth, room = avail * (innerWidth <= 600 ? .9 : .97);
+    if(need > room && room > 0) nm.style.fontSize = Math.max(16, Math.floor(base * room / need)) + 'px'; };
   fit(); (document.fonts && document.fonts.ready || Promise.resolve()).then(fit);
   let w = innerWidth; addEventListener('resize', () => { if(innerWidth !== w){ w = innerWidth; fit(); } });
 })();
