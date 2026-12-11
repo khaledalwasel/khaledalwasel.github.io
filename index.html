@@ -366,6 +366,15 @@ footer a{color:var(--gold)}
 @media (max-width:860px){.hero h1 .nm{margin-inline-end:112px}}
 @media (max-width:600px){.hero h1 .nm{font-size:31px;line-height:1.45}}
 @media (max-width:380px){.hero h1 .nm{margin-inline-end:98px}}
+.hero h1 .nm{white-space:nowrap;text-wrap:nowrap}
+@media (max-width:860px){
+  .hero h1 .nm{margin-inline-end:0!important;font-size:31px}
+  .hero h1 .kunya{font-size:19px}
+  .ksa{position:static!important;width:auto!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:14px!important;text-align:right!important;margin:0 0 18px}
+  .ksa-seal{width:64px!important;height:64px!important;flex:0 0 64px}
+  .ksa-tx{gap:0}.ksa-tx::after{display:none!important}
+  .ksa-est{align-items:flex-start;padding-inline-start:14px;border-inline-start:1px solid rgba(217,185,120,.28)}
+}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -1349,6 +1358,16 @@ async function makeCard(k,o,txt){
     });
     $('#visCBox').hidden = false;
   });
+})();
+
+/* الاسم الكامل في سطر واحد: يصغر الخط تلقائياً ليتسع للمساحة المتاحة */
+(function(){
+  const nm = document.querySelector('.hero h1 .nm'); if(!nm) return;
+  const fit = () => { nm.style.fontSize = ''; const base = parseFloat(getComputedStyle(nm).fontSize);
+    const avail = nm.clientWidth, need = nm.scrollWidth;
+    if(need > avail && avail > 0) nm.style.fontSize = Math.max(16, Math.floor(base * avail / need * 0.98)) + 'px'; };
+  fit(); (document.fonts && document.fonts.ready || Promise.resolve()).then(fit);
+  let w = innerWidth; addEventListener('resize', () => { if(innerWidth !== w){ w = innerWidth; fit(); } });
 })();
 </script>
 </body>
