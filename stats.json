@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-19T16:44Z",
- "total": 334,
- "last28": 334,
+ "updated": "2026-12-19T18:47Z",
+ "total": 336,
+ "last28": 336,
  "countries": [
   {
    "code": "SA",
    "name": "Saudi Arabia",
-   "count": 317
+   "count": 318
   },
   {
    "code": "EG",
@@ -41,6 +41,11 @@
   {
    "code": "GB",
    "name": "United Kingdom",
+   "count": 1
+  },
+  {
+   "code": "KW",
+   "name": "Kuwait",
    "count": 1
   }
  ]
