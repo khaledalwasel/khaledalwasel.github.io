@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T19:55Z",
- "total": 344,
- "last28": 344,
+ "updated": "2026-12-22T20:52Z",
+ "total": 345,
+ "last28": 345,
  "countries": [
   {
    "code": "SA",
@@ -46,6 +46,11 @@
   {
    "code": "KW",
    "name": "Kuwait",
+   "count": 1
+  },
+  {
+   "code": "PS",
+   "name": "Palestine",
    "count": 1
   }
  ]
