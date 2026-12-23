@@ -1087,7 +1087,7 @@ const THOUGHTS = [
 /* ===== أدوات ===== */
 /* قالوا عن المدونة — الأحدث أولاً. title: اللقب (الأستاذ، الدكتور…) */
 const SAYS = [
-{"name":"ياسر السلامة","title":"الأستاذ","text":"ما شاء الله، تبارك الله! مبدعٌ يا أبا عبدالرحمن، ولي الشرف في الاطلاع عليها والاستفادة منها. يعجبني فيك همّتك في العطاء، وطموحك في البذل. وفقك الله وبارك فيك، ومتّعك بالصحة والعافية."}
+{"hide":true,"name":"ياسر السلامة","title":"الأستاذ","text":"ما شاء الله، تبارك الله! مبدعٌ يا أبا عبدالرحمن، ولي الشرف في الاطلاع عليها والاستفادة منها. يعجبني فيك همّتك في العطاء، وطموحك في البذل. وفقك الله وبارك فيك، ومتّعك بالصحة والعافية."}
 ];
 
 const $ = s => document.querySelector(s);
@@ -1449,12 +1449,13 @@ async function makeCard(k,o,txt){
 /* ===== قالوا عن المدونة ===== */
 (function(){
   const tr=document.getElementById('saysTrack'); if(!tr) return;
-  if(!SAYS.length){ document.getElementById('says').hidden=true; return; }
+  const L=SAYS.filter(o=>!o.hide); /* hide:true = مخفي مؤقتاً */
+  if(!L.length){ document.getElementById('says').hidden=true; return; }
   const ini=n=>String(n).trim().charAt(0);
-  tr.innerHTML=SAYS.map((o,i)=>`<figure class="say" aria-label="تعليق ${i+1} من ${SAYS.length}"><span class="qm" aria-hidden="true">“</span><div class="stars" aria-hidden="true">★★★★★</div><blockquote>${esc(o.text)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(ini(o.name))}</span><span><b>${esc((o.title?o.title+' ':'')+o.name)}</b>${o.role?`<small>${esc(o.role)}</small>`:''}</span></figcaption></figure>`).join('');
-  if(SAYS.length<2){ tr.classList.add('one'); return; }
+  tr.innerHTML=L.map((o,i)=>`<figure class="say" aria-label="تعليق ${i+1} من ${L.length}"><span class="qm" aria-hidden="true">“</span><div class="stars" aria-hidden="true">★★★★★</div><blockquote>${esc(o.text)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc(ini(o.name))}</span><span><b>${esc((o.title?o.title+' ':'')+o.name)}</b>${o.role?`<small>${esc(o.role)}</small>`:''}</span></figcaption></figure>`).join('');
+  if(L.length<2){ tr.classList.add('one'); return; }
   const nav=document.getElementById('saysNav'), dots=document.getElementById('saysDots'); nav.hidden=false;
-  dots.innerHTML=SAYS.map((_,i)=>`<button type="button" aria-label="التعليق ${i+1}"></button>`).join('');
+  dots.innerHTML=L.map((_,i)=>`<button type="button" aria-label="التعليق ${i+1}"></button>`).join('');
   const cards=[...tr.children], db=[...dots.children];
   const cur=()=>{ const c=tr.getBoundingClientRect().left+tr.clientWidth/2; let b=0,d=1e9; cards.forEach((el,i)=>{const r=el.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-c); if(x<d){d=x;b=i}}); return b; };
   const go=i=>{ i=(i+cards.length)%cards.length; const el=cards[i], a=tr.getBoundingClientRect(), r=el.getBoundingClientRect(); tr.scrollBy({left:(r.left+r.width/2)-(a.left+a.width/2),behavior:'smooth'}); };
